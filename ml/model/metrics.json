@@ -1,0 +1,142 @@
+{
+  "task": "Predict Primary Type from battle stats",
+  "features": [
+    "Attack",
+    "Defense",
+    "HP",
+    "Sp.Attack",
+    "Sp.Defense",
+    "Speed"
+  ],
+  "target": "Primary Type",
+  "n_samples": 1045,
+  "n_classes": 18,
+  "baseline_majority_accuracy": 0.1292,
+  "test_accuracy": 0.2344,
+  "macro_f1": 0.2298,
+  "cv_accuracy_mean": 0.156,
+  "cv_accuracy_std": 0.0377,
+  "per_class": {
+    "BUG": {
+      "precision": 0.21428571428571427,
+      "recall": 0.1875,
+      "f1-score": 0.2,
+      "support": 16.0
+    },
+    "DARK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "DRAGON": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1-score": 0.4,
+      "support": 8.0
+    },
+    "ELECTRIC": {
+      "precision": 0.3333333333333333,
+      "recall": 0.3076923076923077,
+      "f1-score": 0.32,
+      "support": 13.0
+    },
+    "FAIRY": {
+      "precision": 0.2,
+      "recall": 0.4,
+      "f1-score": 0.26666666666666666,
+      "support": 5.0
+    },
+    "FIGHTING": {
+      "precision": 0.08333333333333333,
+      "recall": 0.125,
+      "f1-score": 0.1,
+      "support": 8.0
+    },
+    "FIRE": {
+      "precision": 0.23809523809523808,
+      "recall": 0.38461538461538464,
+      "f1-score": 0.29411764705882354,
+      "support": 13.0
+    },
+    "FLYING": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1-score": 0.3333333333333333,
+      "support": 2.0
+    },
+    "GHOST": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1-score": 0.4,
+      "support": 8.0
+    },
+    "GRASS": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 18.0
+    },
+    "GROUND": {
+      "precision": 0.1,
+      "recall": 0.125,
+      "f1-score": 0.1111111111111111,
+      "support": 8.0
+    },
+    "ICE": {
+      "precision": 0.3333333333333333,
+      "recall": 0.125,
+      "f1-score": 0.18181818181818182,
+      "support": 8.0
+    },
+    "NORMAL": {
+      "precision": 0.42105263157894735,
+      "recall": 0.34782608695652173,
+      "f1-score": 0.38095238095238093,
+      "support": 23.0
+    },
+    "POISON": {
+      "precision": 0.14285714285714285,
+      "recall": 0.25,
+      "f1-score": 0.18181818181818182,
+      "support": 8.0
+    },
+    "PSYCHIC": {
+      "precision": 0.3157894736842105,
+      "recall": 0.375,
+      "f1-score": 0.34285714285714286,
+      "support": 16.0
+    },
+    "ROCK": {
+      "precision": 0.36363636363636365,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.34782608695652173,
+      "support": 12.0
+    },
+    "STEEL": {
+      "precision": 0.18181818181818182,
+      "recall": 0.2857142857142857,
+      "f1-score": 0.2222222222222222,
+      "support": 7.0
+    },
+    "WATER": {
+      "precision": 0.1,
+      "recall": 0.037037037037037035,
+      "f1-score": 0.05405405405405406,
+      "support": 27.0
+    },
+    "accuracy": 0.23444976076555024,
+    "macro avg": {
+      "precision": 0.21912230070124805,
+      "recall": 0.2657621352971595,
+      "f1-score": 0.22982094493603444,
+      "support": 209.0
+    },
+    "weighted avg": {
+      "precision": 0.22028647085307876,
+      "recall": 0.23444976076555024,
+      "f1-score": 0.21826821203759247,
+      "support": 209.0
+    }
+  }
+}

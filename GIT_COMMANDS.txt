@@ -1,0 +1,209 @@
+================================================================================
+ GIT WORKFLOW — Pokedex project
+ A practical, professional cheat-sheet for getting this repo onto GitHub
+ and working on it like a software developer would day-to-day.
+
+ Run these from inside the project folder:
+   C:\Users\rimso\Desktop\Projects\Pokedex\pokedex
+
+ Replace <your-username> with your GitHub username everywhere it appears.
+ Lines starting with #  are comments / explanations, not commands.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+ 0. ONE-TIME GLOBAL SETUP  (only needed once per machine, ever)
+--------------------------------------------------------------------------------
+
+# Tell git who you are. This name/email is stamped on every commit you make.
+git config --global user.name  "Your Name"
+git config --global user.email "bossdebbarma0@gmail.com"
+
+# Make 'main' the default branch name for new repos (modern standard).
+git config --global init.defaultBranch main
+
+# Use a sane editor for commit messages (VS Code shown; optional).
+git config --global core.editor "code --wait"
+
+# On Windows, normalise line endings so files don't show as "all changed".
+git config --global core.autocrlf true
+
+# (Optional) Cache your GitHub credentials so you don't retype them.
+git config --global credential.helper manager
+
+
+--------------------------------------------------------------------------------
+ 1. INITIALISE THE REPOSITORY  (turns this folder into a git repo)
+--------------------------------------------------------------------------------
+
+# Create the local repository.
+git init
+
+# Confirm node_modules/, dist/, and the 34MB .joblib are ignored (they should be).
+git status
+
+# Stage everything that ISN'T ignored.
+git add .
+
+# Double-check what is about to be committed. You should NOT see node_modules,
+# dist, or *.joblib in this list. If you do, fix .gitignore before committing.
+git status
+
+# Make the first commit.
+git commit -m "chore: initial commit — React + TS Pokedex with ML type experiment"
+
+
+--------------------------------------------------------------------------------
+ 2. CREATE THE REMOTE ON GITHUB, THEN CONNECT IT
+--------------------------------------------------------------------------------
+
+# --- OPTION A: via the website (simplest — gh CLI is NOT installed here) ------
+# 1. Go to https://github.com/new
+# 2. Repository name: pokedex
+# 3. Leave it EMPTY — do NOT add a README, .gitignore, or licence
+#    (you already have files locally; adding them on GitHub causes a conflict).
+# 4. Click "Create repository", then run the commands below.
+
+# Link your local repo to the GitHub repo (HTTPS shown — recommended for you):
+git remote add origin https://github.com/<your-username>/pokedex.git
+
+# Verify the remote is set.
+git remote -v
+
+# Push your code and set 'origin/main' as the upstream for future `git push`.
+git push -u origin main
+
+
+# --- OPTION B: via GitHub CLI (only if you install it: https://cli.github.com)-
+# gh auth login
+# gh repo create pokedex --public --source=. --remote=origin --push
+
+
+--------------------------------------------------------------------------------
+ 3. DAY-TO-DAY WORKFLOW  (the loop you'll repeat constantly)
+--------------------------------------------------------------------------------
+
+# See what's changed.
+git status
+
+# See the exact line-by-line changes (q to quit the pager).
+git diff
+
+# Stage specific files (preferred over `git add .` once the repo is live).
+git add src/components/PokemonCard/PokemonCard.tsx
+
+# ...or stage everything that changed.
+git add -A
+
+# Commit with a clear message (see commit-style guide at the bottom).
+git commit -m "feat: add evolution chain to Pokemon detail view"
+
+# Push to GitHub (after the first `-u` push you can just say `git push`).
+git push
+
+
+--------------------------------------------------------------------------------
+ 4. FEATURE-BRANCH WORKFLOW  (how pros avoid breaking main)
+--------------------------------------------------------------------------------
+
+# Never commit straight to main on real projects. Branch per feature/fix.
+
+# Create a new branch and switch to it.
+git switch -c feat/team-builder
+# (older equivalent: git checkout -b feat/team-builder)
+
+# ...do your work, then stage + commit as normal...
+git add -A
+git commit -m "feat: add competitive team builder page"
+
+# Push the branch to GitHub the first time.
+git push -u origin feat/team-builder
+
+# Open a Pull Request on github.com to merge it into main, get it reviewed,
+# then merge via the GitHub UI. After it's merged:
+git switch main
+git pull                      # get the merged changes locally
+git branch -d feat/team-builder   # delete the local branch (now merged)
+
+
+--------------------------------------------------------------------------------
+ 5. STAYING IN SYNC WITH THE REMOTE
+--------------------------------------------------------------------------------
+
+git fetch origin        # download remote changes WITHOUT touching your files
+git pull                # fetch + merge remote changes into your branch
+git pull --rebase       # fetch + replay your commits on top (cleaner history)
+
+
+--------------------------------------------------------------------------------
+ 6. INSPECTING HISTORY
+--------------------------------------------------------------------------------
+
+git log --oneline --graph --decorate --all   # compact visual history
+git log -p src/App.tsx                        # full history of one file
+git show <commit-hash>                         # everything in one commit
+git blame src/hooks/usePokemon.ts              # who last changed each line
+
+
+--------------------------------------------------------------------------------
+ 7. UNDOING THINGS  (use carefully)
+--------------------------------------------------------------------------------
+
+git restore src/App.tsx              # discard UNSTAGED changes to a file
+git restore --staged src/App.tsx     # unstage a file (keep the edits)
+git commit --amend -m "new message"  # fix the LAST commit message/content
+                                     #   (only before you've pushed it!)
+git revert <commit-hash>             # safely undo a commit by making a new one
+                                     #   (safe even after pushing)
+
+# DANGER — discards work. Only when you're sure:
+# git reset --hard <commit-hash>     # move branch back, throw away changes
+
+
+--------------------------------------------------------------------------------
+ 8. STASHING  (park unfinished work to switch tasks)
+--------------------------------------------------------------------------------
+
+git stash            # shelve current uncommitted changes
+git stash list       # see what's stashed
+git stash pop        # bring the most recent stash back
+
+
+--------------------------------------------------------------------------------
+ 9. TAGGING RELEASES  (mark versions)
+--------------------------------------------------------------------------------
+
+git tag -a v1.0.0 -m "First public release"
+git push origin v1.0.0       # tags aren't pushed by default; push explicitly
+
+
+--------------------------------------------------------------------------------
+ 10. IF YOU EVER ACCIDENTALLY COMMITTED node_modules / dist / *.joblib
+--------------------------------------------------------------------------------
+
+# Remove them from git tracking but KEEP them on disk, then commit the removal.
+git rm -r --cached node_modules dist
+git rm --cached ml/model/type_classifier.joblib
+git commit -m "chore: stop tracking build artifacts"
+git push
+
+
+================================================================================
+ COMMIT MESSAGE STYLE  (Conventional Commits — what professionals use)
+================================================================================
+ Format:   <type>: <short, imperative summary>
+ Examples:
+   feat:     a new feature            -> feat: add shiny sprite toggle
+   fix:      a bug fix                -> fix: correct dual-type weakness math
+   docs:     documentation only       -> docs: write project README
+   style:    formatting, no logic     -> style: run prettier on components
+   refactor: code change, no feature  -> refactor: extract type-chart helper
+   perf:     performance              -> perf: memoise filtered pokemon list
+   test:     adding tests             -> test: cover getMatchups edge cases
+   chore:    tooling/build/deps       -> chore: bump vite to 8.1
+
+ Rules of thumb:
+   - Keep the summary under ~50 characters, imperative mood ("add", not "added").
+   - One logical change per commit. Small commits > giant commits.
+   - Commit often locally; push when a unit of work is coherent.
+================================================================================

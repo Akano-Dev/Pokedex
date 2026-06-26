@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pokedex-red: #dc0a2d;
+  --color-pokedex-red-dark: #a00822;
+  --color-pokedex-screen: #1a1a2e;
+  --color-pokedex-screen-light: #16213e;
+  --color-pokedex-yellow: #ffd93d;
+  --color-pokedex-blue: #3d84a8;
+  --color-pokedex-blue-light: #48b5c4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+  min-height: 100vh;
+}
+
+/* Custom scrollbar for Pokédex theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dc0a2d, #a00822);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff1a3d, #dc0a2d);
+}
+
+/* Glow effects */
+.glow-red {
+  box-shadow: 0 0 20px rgba(220, 10, 45, 0.5), 0 0 40px rgba(220, 10, 45, 0.3);
+}
+
+.glow-blue {
+  box-shadow: 0 0 15px rgba(61, 132, 168, 0.5), 0 0 30px rgba(61, 132, 168, 0.3);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 10px rgba(255, 217, 61, 0.6);
+}
+
+/* Screen glow effect */
+.screen-glow {
+  box-shadow: 
+    inset 0 0 30px rgba(61, 132, 168, 0.2),
+    0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Anime-style text */
+.anime-text {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
